@@ -25,9 +25,20 @@ test("平台首页呈现已上线绘图、独立图研入口和后续工具说�
       "href",
       "#home",
     );
-    const filing = page.getByRole("contentinfo").getByRole("link", { name: "浙ICP备2026071869号-4", exact: true });
-    await expect(filing).toBeVisible();
-    await expect(filing).toHaveAttribute("href", "https://beian.miit.gov.cn/");
+    const footer = page.getByRole("contentinfo");
+    const icp = footer.getByRole("link", { name: "浙ICP备2026071869号-4", exact: true });
+    const psb = footer.getByRole("link", { name: "浙公网安备33021202004614号", exact: true });
+    for (const filing of [icp, psb]) {
+      await expect(filing).toBeVisible();
+      await expect(filing).toHaveAttribute("target", "_blank");
+      await expect(filing).toHaveAttribute("rel", "noopener noreferrer");
+    }
+    await expect(icp).toHaveAttribute("href", "https://beian.miit.gov.cn/");
+    await expect(psb).toHaveAttribute("href", "https://beian.mps.gov.cn/#/query/webSearch?code=33021202004614");
+    const badge = psb.locator("img");
+    await expect(badge).toBeVisible();
+    await expect(badge).toHaveAttribute("src", "/mps-beian.png");
+    await expect.poll(() => badge.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
     const navigation = page.getByRole("navigation", { name: "主导航" });
     const tuyanNavigation = navigation.getByRole("link", { name: "图研 Tuyan", exact: true });
     await expect(tuyanNavigation).toHaveAttribute("href", "https://tuyansci.cn/");
