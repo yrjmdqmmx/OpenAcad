@@ -27,14 +27,14 @@ test("平台首页呈现已上线绘图、独立图研入口和后续工具说�
     );
     const footer = page.getByRole("contentinfo");
     const icp = footer.getByRole("link", { name: "浙ICP备2026071869号-4", exact: true });
-    const psb = footer.getByRole("link", { name: "浙公网安备33021202004614号", exact: true });
+    const psb = footer.getByRole("link", { name: "浙公网安备33020302002352号", exact: true });
     for (const filing of [icp, psb]) {
       await expect(filing).toBeVisible();
       await expect(filing).toHaveAttribute("target", "_blank");
       await expect(filing).toHaveAttribute("rel", "noopener noreferrer");
     }
     await expect(icp).toHaveAttribute("href", "https://beian.miit.gov.cn/");
-    await expect(psb).toHaveAttribute("href", "https://beian.mps.gov.cn/#/query/webSearch?code=33021202004614");
+    await expect(psb).toHaveAttribute("href", "https://beian.mps.gov.cn/#/query/webSearch?code=33020302002352");
     const badge = psb.locator("img");
     await expect(badge).toBeVisible();
     await expect(badge).toHaveAttribute("src", "/mps-beian.png");
